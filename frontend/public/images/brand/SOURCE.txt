@@ -2,3 +2,9 @@ Images copied from allpodify.com (https://allpodify.com/) at the project owner's
 - allpodify-logo.png: the allpodify logo (allpodify.com header image, width 480).
 - allpodify-hero.jpg: the allpodify.com homepage hero image (1200x675).
 These are the property of their owners. Confirm usage rights before public release.
+Category photos (frontend/public/images/categories), copied from allpodify.com at the project owner's request:
+- apparel.jpg: https://allpodify.com/cdn/shop/collections/apprael.jpg (Custom Apparel collection photo, 194582 bytes)
+- drinkware.jpg: https://allpodify.com/cdn/shop/collections/Drinkware.jpg (Mugs, Tumblers & Water Bottles, 114294 bytes)
+- bags-hats.jpg: https://allpodify.com/cdn/shop/collections/Untitled-1.jpg (Tote Bags, Hats & Aprons, 186175 bytes)
+Used only as a fallback when the backend category has no uploaded image (see frontend/src/utils/categoryImages.js).
+Same rights note as above: confirm usage rights before public release.

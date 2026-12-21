@@ -101,10 +101,10 @@ export const heroCampaigns = [
  * `href` override to a non-catalogue destination anymore.
  */
 export const categories = [
-  { id: "tshirts", targetCategory: "tshirts", art: "tshirt", color: "#e3e6eb" },
-  { id: "polo", targetCategory: "polo", art: "polo", color: "#22304a" },
-  { id: "bags", targetCategory: "bags", art: "tote", color: "#e3ddd0" },
-  { id: "bottles", targetCategory: "bottles", art: "bottle", color: "#dfe3e8" },
+  { id: "tshirts", targetCategory: "tshirts", art: "tshirt", color: "#e3e6eb", photo: "/images/categories/apparel.jpg" },
+  { id: "polo", targetCategory: "polo", art: "polo", color: "#22304a", photo: "/images/categories/apparel.jpg" },
+  { id: "bags", targetCategory: "bags", art: "tote", color: "#e3ddd0", photo: "/images/categories/bags-hats.jpg" },
+  { id: "bottles", targetCategory: "bottles", art: "bottle", color: "#dfe3e8", photo: "/images/categories/drinkware.jpg" },
   { id: "notebooks", targetCategory: "notebooks", art: "notebook", color: "#2b2b33" },
   { id: "promotional", targetCategory: "promotional", art: "pen", color: "#22304a" },
   { id: "calendars", targetCategory: "calendars", art: "notebook", color: "#3c4a63" },

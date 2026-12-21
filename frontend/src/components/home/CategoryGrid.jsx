@@ -7,28 +7,8 @@ import Section from "../ui/Section";
 import SectionHeader from "../ui/SectionHeader";
 import { categories as curatedCategories } from "../../data/mockData";
 import { flattenToLeafCategories } from "../../utils/categories";
+import { mergeCategoriesWithRealData } from "../../utils/categoryImages";
 import styles from "./CategoryGrid.module.css";
-
-/**
- * Merges the curated merchandising list (which categories, what order,
- * vector fallback) with real backend category data (name, image, alt) by
- * slug. A curated entry whose `targetCategory` isn't found among the
- * fetched leaves yet (still loading, or briefly stale) falls back to its
- * own `id` as a display label with no image — the existing vector
- * fallback — rather than rendering broken or blank.
- */
-function mergeCategoriesWithRealData(curated, realLeaves) {
-  const bySlug = new Map(realLeaves.map((c) => [c.slug, c]));
-  return curated.map((item) => {
-    const real = bySlug.get(item.targetCategory);
-    return {
-      ...item,
-      name: real?.name || item.id,
-      image: real?.image?.url || null,
-      alt: real?.image?.alt || real?.name || item.id,
-    };
-  });
-}
 
 export default function CategoryGrid() {
   const [realCategories, setRealCategories] = useState([]);
