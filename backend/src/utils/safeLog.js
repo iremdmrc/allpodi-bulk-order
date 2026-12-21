@@ -54,4 +54,28 @@ function logSafeStartupError(label, err) {
   }
 }
 
-module.exports = { logSafeError, logSafeStartupError };
+/**
+ * For a failed artwork upload only. The upload path handles no customer
+ * text, so the error message is logged (capped in length) to make the
+ * cause visible. The file name is never logged, and the stack keeps only
+ * its first frames (file paths and line numbers, no values).
+ */
+function logArtworkUploadFailure(err) {
+  console.error(
+    JSON.stringify({
+      ts: new Date().toISOString(),
+      level: "error",
+      label: "artwork-upload",
+      name: err?.name,
+      code: err?.code,
+      httpStatus: err?.$metadata?.httpStatusCode,
+      message: String(err?.message || "").slice(0, 300),
+      stack: String(err?.stack || "")
+        .split("\n")
+        .slice(1, 4)
+        .map((line) => line.trim()),
+    }),
+  );
+}
+
+module.exports = { logSafeError, logSafeStartupError, logArtworkUploadFailure };
