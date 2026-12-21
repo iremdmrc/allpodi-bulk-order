@@ -17,18 +17,31 @@ export class ApiRequestError extends Error {
   }
 }
 
-export async function apiGet(path, { params } = {}) {
-  const url = new URL(`${API_BASE_URL}${path}`);
+/**
+ * Builds a request URL from a base, a path and optional query params.
+ *
+ * Works with an absolute base ("https://api.example.com/api/v1") and with a
+ * relative one ("/api/v1"). `new URL(...)` is not used on purpose: it throws
+ * "Invalid URL" for a relative base, which broke the products page on Vercel.
+ */
+export function buildApiUrl(base, path, params) {
+  const query = new URLSearchParams();
   if (params) {
     for (const [key, value] of Object.entries(params)) {
       if (value === undefined || value === null || value === "") continue;
-      url.searchParams.set(key, value);
+      query.set(key, value);
     }
   }
+  const qs = query.toString();
+  return `${base}${path}${qs ? `?${qs}` : ""}`;
+}
+
+export async function apiGet(path, { params } = {}) {
+  const url = buildApiUrl(API_BASE_URL, path, params);
 
   let response;
   try {
-    response = await fetch(url.toString());
+    response = await fetch(url);
   } catch {
     throw new ApiRequestError("Could not reach the server. Check your connection and try again.");
   }
