@@ -36,6 +36,16 @@ const PLAN = {
     zones: { "front-center": { cx: 50, cy: 36, w: 26, h: 18 } },
     colours: ["navy", "white", "charcoal", "maroon", "sand"],
   },
+  "baseball-cap": {
+    photoDir: "cap",
+    zones: { "front-center": { cx: 50, cy: 32, w: 26, h: 22 } },
+    colours: ["navy", "white"],
+  },
+  "corporate-bottle": {
+    photoDir: "bottle",
+    zones: { "front-center": { cx: 49, cy: 62, w: 14, h: 20 } },
+    colours: ["white", "navy", "charcoal"],
+  },
 };
 
 async function main() {
@@ -81,11 +91,21 @@ async function main() {
       }
 
       const url = `/images/studio/${cfg.photoDir}/${colourSlug}-front.jpg`;
-      const photo = await prisma.productAsset.findFirst({
-        where: { productId: product.id, colorId: color.id, type: "CUSTOMIZATION_FRONT" },
+      // The studio shows one active front photo per colour. Some products have
+      // several active rows from earlier uploads: keep one (the one already
+      // pointing at this photo, else the first active) and deactivate the rest.
+      const frontRows = await prisma.productAsset.findMany({
+        where: { productId: product.id, colorId: color.id, type: "CUSTOMIZATION_FRONT", active: true },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
       });
+      const photo = frontRows.find((r) => r.url === url) || frontRows[0] || null;
+      const extra = frontRows.filter((r) => !photo || r.id !== photo.id);
       report.push(`${slug} ${colourSlug}: photo ${photo ? "update" : "create"} -> ${url}`);
+      if (extra.length) report.push(`   deactivate ${extra.length} other active front photo row(s) (not deleted)`);
       if (APPLY) {
+        for (const r of extra) {
+          await prisma.productAsset.update({ where: { id: r.id }, data: { active: false } });
+        }
         if (photo) {
           await prisma.productAsset.update({
             where: { id: photo.id },
