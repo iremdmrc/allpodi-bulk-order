@@ -1,0 +1,16 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+}
+
+.onDark {
+  background-color: var(--color-white);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4) var(--space-8);
+}

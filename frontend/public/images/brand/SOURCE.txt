@@ -1,0 +1,4 @@
+Images copied from allpodify.com (https://allpodify.com/) at the project owner's request.
+- allpodify-logo.png: the allpodify logo (allpodify.com header image, width 480).
+- allpodify-hero.jpg: the allpodify.com homepage hero image (1200x675).
+These are the property of their owners. Confirm usage rights before public release.

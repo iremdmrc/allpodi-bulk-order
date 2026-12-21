@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="White structured baseball cap, front (placeholder illustration)">
+  <rect width="400" height="300" fill="#f4f5f7"/>
+  <path d="M96 190 C96 96 146 64 200 64 C254 64 304 96 304 190 Z" fill="#fafafa" stroke="#9aa1ac" stroke-width="3"/>
+  <path d="M150 70 Q132 128 138 188" fill="none" stroke="#d3d7de" stroke-width="2.5"/>
+  <path d="M250 70 Q268 128 262 188" fill="none" stroke="#d3d7de" stroke-width="2.5"/>
+  <path d="M200 66 L200 188" fill="none" stroke="#dfe2e7" stroke-width="2"/>
+  <circle cx="200" cy="63" r="7" fill="#c9cdd4"/>
+  <path d="M74 188 Q200 240 326 188 L326 202 Q200 252 74 202 Z" fill="#e4e7ec" stroke="#9aa1ac" stroke-width="2"/>
+</svg>

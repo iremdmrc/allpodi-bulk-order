@@ -1,0 +1,95 @@
+.bar {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+  min-height: 36px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  color: rgba(18, 18, 18, 0.82);
+  text-decoration: none;
+}
+
+.bulk {
+  color: rgba(18, 18, 18, 0.92);
+}
+
+.contact {
+  color: rgba(18, 18, 18, 0.92);
+}
+
+.contact:hover,
+.contact:focus-visible {
+  color: var(--color-amber);
+}
+
+.sample {
+  color: var(--color-amber);
+  font-weight: var(--weight-semibold);
+}
+
+.sample:hover,
+.sample:focus-visible {
+  color: var(--color-amber-hover);
+  text-decoration: underline;
+}
+
+.divider {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: rgba(18, 18, 18, 0.35);
+  flex-shrink: 0;
+}
+
+.sampleShort {
+  display: none;
+}
+
+/* Tighter spacing before content starts getting hidden. */
+@media (max-width: 760px) {
+  .inner {
+    gap: var(--space-8);
+  }
+}
+
+/* Drop "Bulk & Custom Orders" first — the phone/WhatsApp CTA and sample
+   CTA are the two actionable items and stay on every screen size. */
+@media (max-width: 640px) {
+  .bulk,
+  .dividerBulk {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .inner {
+    min-height: 34px;
+  }
+
+  .item {
+    font-size: 11px;
+  }
+
+  .sampleFull {
+    display: none;
+  }
+
+  .sampleShort {
+    display: inline;
+  }
+}

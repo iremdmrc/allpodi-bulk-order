@@ -1,0 +1,516 @@
+.page {
+  background: var(--color-white);
+}
+
+.top {
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-32);
+}
+
+.breadcrumb {
+  margin-bottom: var(--space-16);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-8);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  min-width: 0;
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: var(--space-8);
+  color: var(--color-border-strong);
+}
+
+.crumbs a {
+  color: var(--color-text-muted);
+}
+
+.crumbs a:hover {
+  color: var(--color-navy);
+}
+
+.crumbCurrent {
+  color: var(--color-navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: var(--space-40);
+  align-items: start;
+}
+
+.config {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  gap: var(--space-16);
+  align-content: start;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+}
+
+/* Product Code — clear but secondary to the title (task §13). The code
+   itself is selectable as a unit for easy copy into WhatsApp/email. */
+.productCode {
+  margin: 6px 0 2px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.productCode span {
+  user-select: all;
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  letter-spacing: 0.01em;
+}
+
+.spec {
+  margin-top: -4px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.priceBlock {
+  display: grid;
+  gap: 2px;
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
+}
+
+.price {
+  font-size: 1.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.03em;
+  color: var(--color-navy);
+  line-height: 1.2;
+}
+
+.priceUnit {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.priceNote,
+.moq {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.disclaimer,
+.tax,
+.hint,
+.copy {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  max-width: 48ch;
+}
+
+.group {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.label span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.textLink {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 27, 45, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+
+.swatchOn {
+  box-shadow:
+    0 0 0 2px var(--color-white),
+    0 0 0 4px var(--color-navy);
+}
+
+.step,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding-inline: var(--space-12);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.chipOn,
+.chip:hover,
+.step:hover:not(:disabled) {
+  border-color: var(--color-navy);
+}
+
+.chipOn {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+/* Available Sizes — informational only, never selectable (PDP Available
+   Sizes Display Cleanup): a single inline line, not chips/pills, so it
+   never reads as a set of clickable controls. */
+.sizesLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+}
+
+.sizesLabel {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.sizesValue {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.step {
+  width: 40px;
+  padding: 0;
+}
+
+.step:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qtyInput {
+  width: 88px;
+  height: 40px;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.chip {
+  min-width: 48px;
+}
+
+.total {
+  padding: var(--space-16);
+  background: var(--color-navy-light);
+  border-radius: var(--radius-md);
+}
+
+.totalLabel {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.totalValue {
+  margin-top: 4px;
+  font-size: 1.5rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.028em;
+  color: var(--color-navy);
+}
+
+.totalMeta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.dispatch {
+  font-size: var(--text-sm);
+  color: var(--color-navy);
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.trust li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.trust li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-amber);
+}
+
+.ctas {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+}
+
+.band,
+.section {
+  padding-block: var(--space-40);
+}
+
+.band {
+  background: var(--color-offwhite);
+  border-block: 1px solid var(--color-border);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-16);
+  font-size: var(--text-h4);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.specRow dt {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.specRow dd {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+}
+
+.placements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: var(--space-16) 0;
+}
+
+.placements li {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  color: var(--color-navy);
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.related > li {
+  display: flex;
+}
+
+.related > li > * {
+  width: 100%;
+}
+
+.final {
+  padding-block: var(--space-48);
+  background: var(--color-navy-light);
+}
+
+.finalTitle {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  margin-bottom: var(--space-8);
+}
+
+.finalCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.missing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-12);
+  padding-block: var(--space-64);
+  min-height: 40vh;
+}
+
+.lede {
+  max-width: 46ch;
+  color: var(--color-text-muted);
+}
+
+.missingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-8);
+}
+
+/* Related-products column count mirrors the app-wide product-grid
+   convention (ProductExplorer/CategoryGrid/SolutionsForEveryTeam): 4 → 3
+   → 2, never collapsing to a single column. */
+@media (max-width: 1279px) {
+  .related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1099px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+    gap: var(--space-24);
+  }
+
+  .related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .config {
+    position: static;
+  }
+
+  .page {
+    padding-bottom: 88px;
+  }
+
+  .modalOpen {
+    padding-bottom: 0;
+  }
+
+  .crumbCat {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .specs {
+    grid-template-columns: 1fr;
+  }
+
+  .specRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .finalCtas {
+    display: grid;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+}

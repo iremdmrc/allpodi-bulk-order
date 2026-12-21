@@ -1,0 +1,17 @@
+{
+  "name": "allpodi-bulk",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "typecheck:frontend": "npm --prefix frontend run typecheck",
+    "verify": "npm run test:backend && npm run test:frontend && npm run typecheck:frontend && npm run lint:frontend && npm run build:frontend"
+  }
+}

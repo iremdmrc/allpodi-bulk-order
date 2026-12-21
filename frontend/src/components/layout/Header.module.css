@@ -1,0 +1,300 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--duration) var(--ease);
+}
+
+.scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  min-height: 76px;
+}
+
+.brand {
+  flex: none;
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Primary navigation ---------- */
+.nav {
+  flex: 1;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.navItemWithMenu {
+  position: static;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: color var(--duration) var(--ease);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: var(--space-12);
+  right: var(--space-12);
+  bottom: 2px;
+  height: 2px;
+  background-color: var(--color-mustard);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration) var(--ease);
+}
+
+.navLink:hover::after,
+.navLinkActive::after,
+.navButton[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+.navButton {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  background: none;
+  border: none;
+}
+
+.chevron {
+  color: var(--color-text-muted);
+  transition: transform var(--duration) var(--ease);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* ---------- Mega menu ---------- */
+.mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.megaInner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.1fr);
+  gap: var(--space-40);
+  padding-block: var(--space-40);
+}
+
+.megaTitle {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-16);
+}
+
+.megaList {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.megaLink {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--color-navy);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration) var(--ease);
+}
+
+.megaLink:hover {
+  color: var(--color-amber-hover);
+}
+
+.megaFeature {
+  padding: var(--space-24);
+  background-color: var(--color-navy-light);
+  border-radius: var(--radius-lg);
+}
+
+.megaFeatureTitle {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+}
+
+.megaFeatureText {
+  margin: var(--space-8) 0 var(--space-16);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  flex: none;
+}
+
+/* Sign-in entry points: visible on desktop, moved into the mobile panel below 1024px. */
+.authLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.mobileAuth {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding-inline: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-offwhite);
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.search:focus-within {
+  border-color: var(--color-navy);
+  background-color: var(--color-white);
+}
+
+.searchIcon {
+  color: var(--color-text-muted);
+  flex: none;
+}
+
+.searchInput {
+  width: 260px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: var(--text-sm);
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.menuToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-navy);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Mobile panel ---------- */
+.mobilePanel {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-white);
+}
+
+.mobileInner {
+  display: grid;
+  gap: var(--space-16);
+  padding-block: var(--space-24);
+}
+
+.mobileList {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.mobileLink {
+  display: block;
+  padding: var(--space-12) 0;
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobileLinkActive {
+  color: var(--color-amber-hover);
+}
+
+/* ---------- Breakpoints ---------- */
+@media (max-width: 1180px) {
+  .inner {
+    gap: var(--space-20);
+  }
+
+  /* A squeezed search field looks broken; drop it before the nav suffers */
+  .search {
+    display: none;
+  }
+
+  .navLink {
+    padding-inline: var(--space-8);
+  }
+
+  .megaInner {
+    gap: var(--space-24);
+  }
+}
+
+@media (max-width: 1023px) {
+  .nav,
+  .search,
+  .authLinks {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .inner {
+    justify-content: space-between;
+    min-height: 68px;
+  }
+}
+
+@media (max-width: 560px) {
+  .inner {
+    gap: var(--space-12);
+  }
+
+  .actions {
+    gap: var(--space-8);
+  }
+
+  .menuToggle {
+    width: 40px;
+    height: 40px;
+  }
+}

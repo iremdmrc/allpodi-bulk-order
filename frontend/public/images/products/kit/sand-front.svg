@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Welcome kit box in sand, front view (illustration)">
+  <rect width="600" height="600" fill="#f3f4f6"/>
+  <ellipse cx="300" cy="478" rx="200" ry="14" fill="#0f1b2d" opacity="0.14"/>
+  <rect x="150" y="230" width="300" height="230" rx="6" fill="#e3ddd0" stroke="#b9b09a" stroke-width="2"/>
+  <rect x="130" y="170" width="340" height="60" rx="8" fill="#d6cdb8" stroke="#b9b09a" stroke-width="2"/>
+  <rect x="285" y="170" width="30" height="290" fill="#c9a24b" opacity="0.85"/>
+  <ellipse cx="268" cy="158" rx="22" ry="14" fill="#c9a24b" opacity="0.9"/>
+  <ellipse cx="332" cy="158" rx="22" ry="14" fill="#c9a24b" opacity="0.9"/>
+</svg>

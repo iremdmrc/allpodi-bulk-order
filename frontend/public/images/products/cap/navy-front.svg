@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Navy structured baseball cap, front (placeholder illustration)">
+  <rect width="400" height="300" fill="#f4f5f7"/>
+  <path d="M96 190 C96 96 146 64 200 64 C254 64 304 96 304 190 Z" fill="#22304a" stroke="#18223a" stroke-width="3"/>
+  <path d="M150 70 Q132 128 138 188" fill="none" stroke="#33446a" stroke-width="2.5"/>
+  <path d="M250 70 Q268 128 262 188" fill="none" stroke="#33446a" stroke-width="2.5"/>
+  <path d="M200 66 L200 188" fill="none" stroke="#2c3c5e" stroke-width="2"/>
+  <circle cx="200" cy="63" r="7" fill="#18223a"/>
+  <path d="M74 188 Q200 240 326 188 L326 202 Q200 252 74 202 Z" fill="#18223a"/>
+</svg>

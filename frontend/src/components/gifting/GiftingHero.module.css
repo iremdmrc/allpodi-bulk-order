@@ -1,0 +1,151 @@
+.hero {
+  padding-block: clamp(32px, 4vw, 56px);
+  background: linear-gradient(180deg, #f5f8fd 0%, #eef3fb 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.copy {
+  max-width: 46ch;
+}
+
+.title {
+  margin-top: var(--space-16);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.description {
+  margin-top: var(--space-16);
+  font-size: var(--text-body-lg);
+  color: var(--color-text-muted);
+  max-width: 44ch;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-28);
+}
+
+.tertiary {
+  display: inline-block;
+  margin-top: var(--space-16);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-border-strong);
+}
+
+.tertiary:hover {
+  color: var(--color-amber-hover);
+  text-decoration-color: currentColor;
+}
+
+.visual {
+  min-width: 0;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  /* Mirrors .collage so a real category/campaign photo occupies the exact
+     same slot the composed placeholder would. */
+  aspect-ratio: 4 / 3.4;
+  height: auto;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  object-position: center;
+  box-shadow: var(--shadow-md);
+}
+
+.collage {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  border-radius: var(--radius-xl);
+  background: var(--color-navy-light);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.tile {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.tileFeature {
+  top: 8%;
+  left: 6%;
+  width: 56%;
+  height: 60%;
+  box-shadow: var(--shadow-md);
+}
+
+.tileBottle {
+  right: 6%;
+  top: 6%;
+  width: 34%;
+  height: 42%;
+}
+
+.tileNotebook {
+  right: 8%;
+  bottom: 8%;
+  width: 40%;
+  height: 42%;
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--space-32);
+  }
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy {
+    max-width: none;
+  }
+
+  .description {
+    max-width: 56ch;
+  }
+
+  .visual {
+    order: 2;
+  }
+
+  .collage,
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 480px) {
+  .ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .collage,
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+}
